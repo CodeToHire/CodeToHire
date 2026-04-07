@@ -1,13 +1,20 @@
 import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
+import ToggleButton from './components/ToggleButton'
 import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
+  const [isToggled, setIsToggled] = useState(false)
 
   return (
     <>
+      <ToggleButton
+        isOn={isToggled}
+        onToggle={() => setIsToggled((prev) => !prev)}
+        label="Toggle"
+      />
       <div>
         <a href="https://vite.dev" target="_blank">
           <img src={viteLogo} className="logo" alt="Vite logo" />
