@@ -1,0 +1,53 @@
+.toggle-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.toggle-label {
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 28px;
+}
+
+.toggle-btn {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.25s ease;
+  outline: none;
+}
+
+.toggle-btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(100, 108, 255, 0.5);
+}
+
+.toggle-btn--off {
+  background-color: #ccc;
+}
+
+.toggle-btn--on {
+  background-color: #646cff;
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #fff;
+  transition: transform 0.25s ease;
+  display: block;
+}
+
+.toggle-btn--on .toggle-thumb {
+  transform: translateX(24px);
+}
