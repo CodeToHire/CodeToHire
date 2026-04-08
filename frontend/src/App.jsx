@@ -5,9 +5,21 @@ import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
+  const [isDark, setIsDark] = useState(false)
+
+  const toggleTheme = () => {
+    setIsDark(!isDark)
+    document.body.classList.toggle('dark-theme')
+  }
 
   return (
-    <>
+    <div className={isDark ? 'app-container dark' : 'app-container'}>
+      <div className="toggle-header">
+        <button className="toggle-btn" onClick={toggleTheme}>
+          <span className="toggle-icon">{isDark ? '☀️' : '🌙'}</span>
+          <span className="toggle-label">{isDark ? 'Light' : 'Dark'}</span>
+        </button>
+      </div>
       <div>
         <a href="https://vite.dev" target="_blank">
           <img src={viteLogo} className="logo" alt="Vite logo" />
@@ -28,7 +40,7 @@ function App() {
       <p className="read-the-docs">
         Click on the Vite and React logos to learn more
       </p>
-    </>
+    </div>
   )
 }
 

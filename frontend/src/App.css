@@ -5,6 +5,53 @@
   text-align: center;
 }
 
+.app-container {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.app-container.dark {
+  background-color: #1a1a2e;
+  color: #eaeaea;
+}
+
+.dark-theme {
+  background-color: #1a1a2e;
+}
+
+.toggle-header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  padding: 1rem;
+  z-index: 1000;
+}
+
+.toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid #646cff;
+  border-radius: 25px;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.toggle-btn:hover {
+  background: #646cff33;
+  border-color: #61dafb;
+}
+
+.toggle-icon {
+  font-size: 18px;
+}
+
+.toggle-label {
+  font-weight: 500;
+}
+
 .logo {
   height: 6em;
   padding: 1.5em;
