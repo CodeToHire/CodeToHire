@@ -1,3 +1,78 @@
+/* ── Theme variables ─────────────────────────────────────────────────────── */
+.light {
+  --bg:        #ffffff;
+  --text:      #213547;
+  --card-bg:   #f0f4f8;
+  --btn-bg:    #646cff;
+  --btn-text:  #ffffff;
+  --header-bg: #f7f9fc;
+  --border:    #dde1e7;
+  color-scheme: light;
+}
+
+.dark {
+  --bg:        #0d1117;
+  --text:      #c9d1d9;
+  --card-bg:   #161b22;
+  --btn-bg:    #79c0ff;
+  --btn-text:  #0d1117;
+  --header-bg: #161b22;
+  --border:    #30363d;
+  color-scheme: dark;
+}
+
+/* ── Base reset ──────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.25s ease, color 0.25s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ── Toggle bar ──────────────────────────────────────────────────────────── */
+.toggle-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 0.75rem 2rem;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.toggle-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.toggle-btn {
+  padding: 0.35rem 0.9rem;
+  border-radius: 20px;
+  border: 1.5px solid var(--btn-bg);
+  background: transparent;
+  color: var(--btn-bg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+
+.toggle-btn:hover {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+.toggle-btn:active {
+  transform: scale(0.96);
+}
+
+/* ── Logo section ────────────────────────────────────────────────────────── */
 #root {
   max-width: 1280px;
   margin: 0 auto;
@@ -19,12 +94,8 @@
 }
 
 @keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -33,10 +104,38 @@
   }
 }
 
+/* ── Card ─────────────────────────────────────────────────────────────────── */
 .card {
   padding: 2em;
+  background: var(--card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  display: inline-block;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.card button {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1.25rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.card button:hover { opacity: 0.85; }
+
+.card code {
+  background: rgba(128,128,128,0.15);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
 }
 
 .read-the-docs {
-  color: #888;
+  color: var(--text);
+  opacity: 0.6;
+  margin-top: 1.5rem;
 }
