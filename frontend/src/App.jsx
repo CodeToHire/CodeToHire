@@ -15,7 +15,7 @@ function App() {
   return (
     <div className={isDark ? 'app-container dark' : 'app-container'}>
       <div className="toggle-header">
-        <button className="toggle-btn" onClick={toggleTheme}>
+        <button type="button" className="toggle-btn" onClick={toggleTheme}>
           <span className="toggle-icon">{isDark ? '☀️' : '🌙'}</span>
           <span className="toggle-label">{isDark ? 'Light' : 'Dark'}</span>
         </button>
