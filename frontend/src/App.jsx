@@ -5,9 +5,21 @@ import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
+  const [darkMode, setDarkMode] = useState(false)
 
   return (
-    <>
+    <div className={darkMode ? 'app dark' : 'app'}>
+      <div className="toggle-bar">
+        <label className="toggle-switch">
+          <input
+            type="checkbox"
+            checked={darkMode}
+            onChange={() => setDarkMode(!darkMode)}
+          />
+          <span className="toggle-slider"></span>
+        </label>
+        <span className="toggle-label">{darkMode ? 'Dark' : 'Light'} Mode</span>
+      </div>
       <div>
         <a href="https://vite.dev" target="_blank">
           <img src={viteLogo} className="logo" alt="Vite logo" />
@@ -28,7 +40,7 @@ function App() {
       <p className="read-the-docs">
         Click on the Vite and React logos to learn more
       </p>
-    </>
+    </div>
   )
 }
 
