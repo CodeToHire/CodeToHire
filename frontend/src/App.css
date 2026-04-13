@@ -5,6 +5,27 @@
   text-align: center;
 }
 
+.toggle-container {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1000;
+}
+
+.toggle-btn {
+  padding: 0.5em 1em;
+  font-size: 0.9em;
+  border-radius: 20px;
+  border: 2px solid #646cff;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.toggle-btn:hover {
+  background-color: #646cff;
+  color: #fff;
+}
+
 .logo {
   height: 6em;
   padding: 1.5em;
